@@ -144,7 +144,7 @@ yt = VideoMetadates()
 # Obtém as informações do vídeo
 v = yt.get_video_info(url_video=url_video)
 
-# Obtém todas as qualidades de áudio disponíveis para o vídeo com a propriedade get_audio_quality
+# Obtém todas as qualidades de áudio disponíveis para o vídeo com a propriedade get_all_audios_quality
 audio_uris = v.uris_stream.get_all_audios_quality
 print("Qualidades de áudio disponíveis:")
 print(audio_uris)
