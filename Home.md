@@ -3,6 +3,8 @@
 
 A biblioteca `YouTube Analyzer` facilita a extração e análise de metadados de vídeos públicos no YouTube, além de permitir o download de vídeos e legendas, análise de playlists e filtragem de URIs de vídeo.
 
+>[!Warning]
+> Atenção com as Ações realizadas com uso desta lib,não compartilhe vídeos/áudios baixados sem a devida autorização do propietário.... 
 ## Principais Funcionalidades
 
 - [Obtenção de Metadados de Vídeos](#obter-detalhes-de-um-vídeo)
@@ -61,6 +63,11 @@ captions.download_subtitles(language_code='pt', logs=True, out_dir=out)
 ```
 
 ### Analisar Playlists
+>[!Note]
+>Não tem suporte para playlists privadas
+
+>[!IMPORTANT]
+> dependendo da quantidade de vídeos contidos na playlist o processo é um pouco demorado....
 
 ```python
 from youtube_analyzer import PlaylistMetadates
@@ -242,7 +249,8 @@ else:
     print("Nenhuma resolução correspondente encontrada.")
 
 ```
-
+>[!CAUTION] 
+> observações qualidades a partir de 720p tem audio e video separados...então é necessário ter um método para remuxar ambos,use a lib [ffmpeg-for-python](https://pypi.org/project/ffmpeg-for-python/) um Wrapper para o binário FFmpeg.
 
 ## Contribuição
 
