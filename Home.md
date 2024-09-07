@@ -13,6 +13,7 @@ A biblioteca `YouTube Analyzer` facilita a extração e análise de metadados de
 - [Obter URIS de faixas de audio](#obter-detalhes-de-uris-de-áudio)
 - [Baixar vídeo](#download-de-vídeos)
 - [Baixar faixa de audio](#download-de-faixa-de-audios)
+- [Baixar melhor resolução disponível](#donwload-de-um-vídeo-com-a-melhor-resolução)
 
 ## Exemplos de Uso
 
@@ -183,7 +184,7 @@ print("Intensidade (dB):", audio_filter.loudnessDb)
 
 ```python
 import os
-from youtube_analyzer import VideoMetadates, download_video
+from youtube_analyzer import VideoMetadates
 
 # Substitua 'url-video' pelo URL do vídeo que você deseja analisar
 url_video = 'URL_DO_VÍDEO_AQUI'
@@ -208,9 +209,8 @@ if uri_filter:
     os.makedirs(out, exist_ok=True)
     title = v.title
     uri = uri_filter.url
-
     # Baixa o vídeo
-    download_video(title=title, uri=uri, output_dir=out, overwrite_output=True, logs=True)
+    uri_filter.download_video(title=title, output_dir=out, overwrite_output=True, logs=True)
 else:
     print("Nenhuma resolução correspondente encontrada.")
 ```
@@ -218,7 +218,7 @@ else:
 
 ```python
 import os
-from youtube_analyzer import VideoMetadates, download_video
+from youtube_analyzer import VideoMetadates
 
 # Substitua 'url-video' pelo URL do vídeo que você deseja analisar
 url_video = 'url-video'
@@ -244,11 +244,58 @@ if uri_filter:
     title = v.title
     uri = uri_filter.url
     # Baixa o áudio
-    download_video(title=title, uri=uri, output_dir=out, overwrite_output=True, logs=True)
+    uri_filter.download_audio(title=title,output_dir=out, overwrite_output=True, logs=True)
 else:
     print("Nenhuma resolução correspondente encontrada.")
 
 ```
+### Donwload de um vídeo com a melhor resolução
+```python
+import os
+from youtube_analyzer import VideoMetadates
+from ffmpeg_for_python import FFmpeg
+# Substitua 'url-video' pelo URL do vídeo que você deseja analisar
+url_video = 'url-video'
+yt = VideoMetadates()
+# Obtém as informações do vídeo
+v = yt.get_video_info(url_video=url_video)
+# Obtém a melhor resolução disponível para o vídeo
+# Define o filtro para a resolução e tipo de URI desejados
+resolution_filter = v.uris_stream.get_highest_resolution.get('resolution')
+type_uri = v.uris_stream.get_highest_resolution.get('typeUri')
+
+# Filtra e obtém os dados da resolução desejada, e audios
+uri_filter = v.uris_stream.filter_resolution(resolution_filter=resolution_filter, typeuri=type_uri)
+
+typeAudio = v.uris_stream.get_best_audio_quality.get('typeAudio')
+audioQuality = v.uris_stream.get_best_audio_quality.get('audioQuality')
+
+audio_filter = v.uris_stream.filter_audio_quality(type_audio=typeAudio,audio_quality=audioQuality)
+
+# dir de saída
+out = 'Videos'
+os.makedirs(out, exist_ok=True)
+### titulo do video e url
+title = v.title
+uri = uri_filter.url
+
+# Baixa o vídeo
+video_path = uri_filter.download_video(title=title,output_dir=out, overwrite_output=True, logs=True)
+    
+# baixar audio...
+audio_path = audio_filter.download_audio(title=f'AUDIO_{title}',output_dir=out,overwrite_output=True,logs=True)
+
+####  usando ffmpeg para remuxar
+
+ffmpeg = FFmpeg()
+ffmpeg.overwrite_output.input(video_path).input(audio_path).copy_codecs.run(capture_output=True)
+
+
+```
+
+
+
+
 >[!CAUTION] 
 > observações qualidades a partir de 720p tem audio e video separados...então é necessário ter um método para remuxar ambos,use a lib [ffmpeg-for-python](https://pypi.org/project/ffmpeg-for-python/) um Wrapper para o binário FFmpeg.
 
