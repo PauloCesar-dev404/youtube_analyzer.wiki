@@ -74,7 +74,7 @@ if not playlist.is_private:
     videos = playlist.get_all_videos
     for video in videos:
         print("Título:", video.get('title'))
-        print("URL:", video.get('url'))
+        print("URL:", video.get('url_watch'))
 ```
 
 ### Obter Detalhes de URIs de Vídeo
