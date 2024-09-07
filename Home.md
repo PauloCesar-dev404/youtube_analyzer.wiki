@@ -250,6 +250,9 @@ else:
 
 ```
 ### Donwload de um vídeo com a melhor resolução
+>[!TIP]
+>Estou usando a lib [ffmpeg-for-python](https://pypi.org/project/ffmpeg-for-python/) para remuxar ambos
+
 ```python
 import os
 from youtube_analyzer import VideoMetadates
