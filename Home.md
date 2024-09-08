@@ -13,9 +13,13 @@ A biblioteca `YouTube Analyzer` facilita a extração e análise de metadados de
 - [Análise de Playlists](#analisar-playlists)
 - [Obter URIs de Vídeo](#obter-detalhes-de-uris-de-vídeos)
 - [Obter URIs de Áudio](#obter-detalhes-de-uris-de-áudio)
+- [Obter a melhor reolução disponível do vídeo](#obter-a-melhor-reolução-disponível-do-vídeo)
+- [Obter a melhor faixa de àudio disponível no vídeo](#obter-a-melhor-faixa-de-àudio-disponível-no-vídeo)
+- [Obter a stream que contém áudio embutido no vídeo](#obter-a-stream-que-contém-áudio-embutido-no-vídeo)
 - [Download de Vídeos](#download-de-vídeos)
 - [Download de Faixa de Áudio](#download-de-faixa-de-áudio)
 - [Download de Vídeo na Melhor Resolução](#download-de-vídeo-com-a-melhor-resolução)
+
 
 ## Exemplos de Uso
 
@@ -107,6 +111,58 @@ print("Qualidades de áudio disponíveis:", audio_uris)
 
 audio_filter = v.uris_stream.filter_audio_quality(audio_quality='AUDIO_QUALITY_MEDIUM', type_audio='audio/mp4')
 print("URL de download:", audio_filter.url)
+```
+
+### Obter a melhor reolução disponível do vídeo
+>[!NOTE]
+> O vídeo não contém áudio
+
+```python
+from youtube_analyzer import VideoMetadates
+
+video = VideoMetadates()
+info = video.get_video_info(url_video='url-aqui')
+
+# obtendo objeto VideoStream
+max_reso_video_stream = info.uris_stream.get_highest_resolution
+
+print("Data de modificação:",max_reso_video_stream.lastModified)
+print("fps:",max_reso_video_stream.fps)
+print("tamanho bruto:",max_reso_video_stream.contentLength)
+
+```
+
+### Obter a melhor faixa de àudio disponível no vídeo
+
+```python
+from youtube_analyzer import VideoMetadates
+
+video = VideoMetadates()
+info = video.get_video_info(url_video='url-aqui')
+
+# obtendo objeto AudioStream
+audio_stream = info.uris_stream.get_best_audio_quality
+
+print("Data de modificação:",audio_stream.lastModified)
+print("Duração aproximada:",audio_stream.approxDurationMs)
+print("tamanho :",audio_stream.contentLength)
+print("Canais de áudio:",audio_stream.audioChannels)
+
+```
+### Obter a stream que contém áudio embutido no vídeo
+>[!NOTE]
+> Baixa resolução
+
+```python
+from youtube_analyzer import VideoMetadates
+
+video = VideoMetadates()
+info = video.get_video_info(url_video='url-video')
+
+# obtendo objeto VideoStream
+
+video_stream = info.uris_stream.get_highest_resolution
+print("Audio:",video_stream.audioQuality)
 ```
 
 ### Download de Vídeos
