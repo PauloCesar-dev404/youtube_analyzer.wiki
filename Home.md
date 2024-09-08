@@ -161,10 +161,10 @@ info = video.get_video_info(url_video='url-video')
 
 # obtendo objeto VideoStream
 
-video_stream = info.uris_stream.get_highest_resolution
+video_stream = info.uris_stream.get_format_contained_audio
 print("Audio:",video_stream.audioQuality)
 ```
-
+    
 ### Download de Vídeos
 
 ```python
