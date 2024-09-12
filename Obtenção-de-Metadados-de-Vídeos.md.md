@@ -1,7 +1,3 @@
-Aqui está a versão revisada e bem organizada da seção sobre a obtenção de metadados de vídeos e o uso da funcionalidade de legendas:
-
----
-
 # Obtenção de Metadados de Vídeos
 
 Para começar, você deve instanciar a classe `VideoMetadates()`:
@@ -91,5 +87,5 @@ print("Objeto captions:", info.captions)  # Já vimos anteriormente sobre legend
 
 ````
 
-Vamos agora trabalahar com streams de vídeo e de aúdio.
+Vamos agora vamos trabalahar com streams de vídeo e de aúdio.
 
