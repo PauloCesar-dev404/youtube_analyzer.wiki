@@ -52,7 +52,6 @@ print("Taxa de Amostragem do Áudio (Hz):", streams.audioSampleRate)  # Se dispo
 - **Alta Replicação**: Indica se o stream tem alta replicação, o que pode sugerir a disponibilidade e a qualidade em diferentes regiões ou servidores.
 - **Taxa de Amostragem do Áudio (Hz)**: A taxa de amostragem do áudio em Hertz (Hz). Comum em 44100 Hz para áudio de CD e 48000 Hz para áudio de vídeo. Reflete a qualidade do áudio em termos de fidelidade à gravação original.
 
-Essas propriedades fornecem uma visão abrangente sobre o stream de áudio, incluindo detalhes técnicos e informações de qualidade.
 ---
 
 # obter resoluções disponíveis de faixas de audio:
