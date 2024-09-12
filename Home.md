@@ -16,7 +16,7 @@
 >[!Warning]  
 > **Atenção:** Utilize esta biblioteca de forma responsável. Não compartilhe vídeos ou áudios baixados sem a devida autorização do proprietário. O foco da `youtube-analyzer` não é o download de vídeos/áudios, e erros podem ocorrer durante esses processos. A biblioteca se concentra na extração de informações de vídeos.
 
-- [instalação](instalation.md) 
+- [instalação](instalação.md) 
 - [Obtendo informações de vídeos](Obtenção%20de%20Metadados%20de%20Vídeos.md)
 - [Streams de Video](stream%20de%20video.md)
 - [Streams de Audio](streams%20de%20audio.md)
