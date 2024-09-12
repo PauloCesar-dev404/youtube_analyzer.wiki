@@ -78,7 +78,7 @@ a saida sera algo assim:
 [{'resolution': '3840x2160', 'typeUri': 'video/webm'}, {'resolution': '3840x2160', 'typeUri': 'video/mp4'}, {'resolution': '2560x1440', 'typeUri': 'video/webm'}, {'resolution': '2560x1440', 'typeUri': 'video/mp4'}, {'resolution': '1920x1080', 'typeUri': 'video/mp4'}, {'resolution': '1920x1080', 'typeUri': 'video/webm'}, {'resolution': '1280x720', 'typeUri': 'video/mp4'}, {'resolution': '1280x720', 'typeUri': 'video/webm'}, {'resolution': '854x480', 'typeUri': 'video/mp4'}, {'resolution': '854x480', 'typeUri': 'video/webm'}, {'resolution': '640x360', 'typeUri': 'video/mp4'}, {'resolution': '640x360', 'typeUri': 'video/webm'}, {'resolution': '426x240', 'typeUri': 'video/mp4'}, {'resolution': '426x240', 'typeUri': 'video/webm'}, {'resolution': '256x144', 'typeUri': 'video/mp4'}, {'resolution': '256x144', 'typeUri': 'video/webm'}]
 ````
 
->[!Atenção]
+>[!⚠️Atenção]
 > as resoluções de qualidades altas não contém audio somente vídeo 
 > 
 # Obter Faixa que contem audio e video
