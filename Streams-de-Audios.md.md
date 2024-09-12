@@ -35,10 +35,6 @@ print("Alta Replicação:", streams.highReplication)  # Se disponível
 print("Taxa de Amostragem do Áudio (Hz):", streams.audioSampleRate)  # Se disponível
 
 ```
-
-### Propriedades Extraídas:
-Aqui está uma descrição detalhada das propriedades extraídas para streams de áudio, como apresentado no código:
-
 ### Propriedades Extraídas:
 
 - **MIME Type**: O tipo MIME do stream de áudio (ex.: `audio/mp4`). Indica o formato do arquivo de áudio.
